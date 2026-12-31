@@ -1,0 +1,8 @@
+{
+  "min_macro_f1": 0.85,
+  "min_class_recall": 0.80,
+  "min_security_recall": 0.90,
+  "max_p95_latency_ms": 100,
+  "max_model_size_mb": 50,
+  "min_test_rows": 300
+}

@@ -1,0 +1,7 @@
+[
+ {"expected": "Core_IP", "input": {"description": "OSPF adjacency down reported by monitoring", "device_role": "core router", "customer_segment": "internal", "affected_users": 900}},
+ {"expected": "Broadband", "input": {"description": "PPPoE sessions dropping since morning", "device_role": "BNG", "customer_segment": "residential", "affected_users": 1200}},
+ {"expected": "Transport", "input": {"description": "loss of signal on fibre since morning", "device_role": "DWDM node", "customer_segment": "internal", "affected_users": 2000}},
+ {"expected": "Enterprise", "input": {"description": "enterprise VPN unreachable multiple tickets raised", "device_role": "VPN PE router", "customer_segment": "enterprise", "affected_users": 12}},
+ {"expected": "Security_GSOC", "input": {"description": "repeated failed admin logins reported by monitoring", "device_role": "firewall", "customer_segment": "internal", "affected_users": 50}}
+]

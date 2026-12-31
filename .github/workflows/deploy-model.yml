@@ -1,0 +1,24 @@
+name: deploy-model
+on:
+  workflow_dispatch:
+    inputs:
+      model_package_arn: {description: "Approved package ARN (blank = latest approved)", required: false}
+permissions: {id-token: write, contents: read}
+concurrency: {group: deploy-model, cancel-in-progress: false}
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production   # add required reviewers in repository settings
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      SAGEMAKER_ROLE_ARN: ${{ vars.SAGEMAKER_ROLE_ARN }}
+      PACKAGE_ARN: ${{ inputs.model_package_arn }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.10"}
+      - uses: aws-actions/configure-aws-credentials@v4
+        with: {role-to-assume: "${{ vars.DEPLOY_ROLE_ARN }}", aws-region: "${{ vars.AWS_REGION }}"}
+      - run: pip install -r requirements.txt
+      - run: python deploy/deploy.py --package-arn "$PACKAGE_ARN"
+      - run: python deploy/verify.py
