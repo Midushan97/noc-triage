@@ -21,7 +21,7 @@ Python 3.10 recommended.
 ## 2. AWS setup (once)
 Needs an AWS account with admin access for setup, AWS CLI v2, a GitHub repository, and Bedrock and SageMaker available to the account. Set a billing alert first.
 
-    export AWS_REGION=ap-southeast-1
+    export AWS_REGION=ap-south-1
     aws cloudformation deploy --template-file infra/bootstrap.yaml --stack-name noc-triage \
       --capabilities CAPABILITY_IAM --parameter-overrides GitHubRepo=OWNER@OWNER_ID/REPO@REPO_ID
     aws cloudformation describe-stacks --stack-name noc-triage --query "Stacks[0].Outputs"

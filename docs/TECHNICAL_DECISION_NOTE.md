@@ -1,7 +1,7 @@
 # Technical Decision Note: NOC Incident Triage Assistant
 
 ## Architecture and implementation
-- **AWS, ap-southeast-1.** SageMaker Pipelines and Model Registry give gating and approval natively. A serverless endpoint avoids idle cost (trade-off: cold starts).
+- **AWS, ap-south-1.** SageMaker Pipelines and Model Registry give gating and approval natively. A serverless endpoint avoids idle cost (trade-off: cold starts).
 - **TF-IDF + logistic regression.** Small, fast, explainable and enough for five-class routing. All training data is synthetic.
 - **Separation of duties.** `ml-pipeline.yml` trains and registers; `deploy-model.yml` only deploys approved packages. Each uses its own short-lived OIDC role; no access keys are stored.
 
